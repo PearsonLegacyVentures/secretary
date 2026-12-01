@@ -122,7 +122,7 @@ export const memberRecords: MemberRecord[] = (() => {
     if(m.contestResults){
       const chair=ensure(m.contestResults.chair);
       if(chair)chair.roles.push({role:'Contest Chair',date:m.date});
-      const categories:[string,{name:string;place?:1|2|3}[]][]=[
+      const categories:[string,{name:string;place?:number}[]][]=[
         ['International Speech Contest',m.contestResults.international],
         ['Evaluation Contest',m.contestResults.evaluation],
         ['Table Topics Contest',m.contestResults.tableTopics]
