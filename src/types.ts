@@ -1,6 +1,15 @@
 export type Speaker = { name: string; title: string; pathway?: string; level?: string; project?: string; designation?: string };
 export type MeetingAwards = { speaker?: string; evaluator?: string; tableTopics?: string };
-export type Collections = { raffle: number; refreshments: number; fines: number };
+export type Collections = { raffle: number; refreshments: number; fines: number | null };
+export type ContestEntry = { name: string; title?: string; place?: 1 | 2 | 3 };
+export type ContestResults = {
+  chair: string;
+  chiefJudge: string;
+  testSpeaker?: string;
+  international: ContestEntry[];
+  evaluation: ContestEntry[];
+  tableTopics: ContestEntry[];
+};
 
 export type Meeting = {
   date: string;
@@ -45,6 +54,8 @@ export type Meeting = {
   attendanceNotes?: string;
   collectionsNote?: string;
   adjournment?: string;
+  excuses?: string[];
+  contestResults?: ContestResults;
 };
 
 export type MemberRecord = {
