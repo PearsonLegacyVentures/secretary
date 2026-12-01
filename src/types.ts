@@ -1,7 +1,7 @@
 export type Speaker = { name: string; title: string; pathway?: string; level?: string; project?: string; designation?: string };
 export type MeetingAwards = { speaker?: string; evaluator?: string; tableTopics?: string };
 export type Collections = { raffle: number; refreshments: number; fines: number | null };
-export type ContestEntry = { name: string; title?: string; place?: 1 | 2 | 3 };
+export type ContestEntry = { name: string; title?: string; place?: number };
 export type ContestResults = {
   chair: string;
   chiefJudge: string;
