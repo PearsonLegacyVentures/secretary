@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import {
-  Award, BookOpen, CalendarDays, CheckCircle2, ChevronRight, ClipboardList, FileArchive,
+  Award, BookOpen, Cake, CalendarDays, CheckCircle2, ChevronRight, ClipboardList, FileArchive,
   FileText, Gauge, Gavel, GraduationCap, Menu, Search, Sparkles, TrendingUp, UserRound,
   Users, WalletCards, X
 } from 'lucide-react';
@@ -11,10 +11,11 @@ import {
 import { Link, Navigate, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import { awardLeaders, avgGuests, avgMembers, cleanPersonName, financialTrend, fmtDate, meetings, memberRecords, money, openActions, totals, uniqueGuests } from './lib/records';
 import type { Meeting } from './types';
+import Milestones from './Milestones';
 
 const LOGO = 'https://raw.githubusercontent.com/PearsonLegacyVentures/club1600.org/main/assets/toastmasters-logo.webp';
 const NAV = [
-  ['/dashboard','Overview',Gauge],['/meetings','Meetings',CalendarDays],['/members','Members',Users],
+  ['/dashboard','Overview',Gauge],['/meetings','Meetings',CalendarDays],['/members','Members',Users],['/milestones','Milestones',Cake],
   ['/attendance','Attendance',UserRound],['/education','Education',GraduationCap],['/motions','Motions',Gavel],
   ['/actions','Action Items',ClipboardList],['/awards','Awards',Award],['/archive','Archive',FileArchive],
 ] as const;
@@ -25,7 +26,7 @@ function Shell(){const [open,setOpen]=useState(false);return <div className="app
   <aside className={`sidebar ${open?'open':''}`}><div className="side-head"><Brand/><button className="icon mobile" onClick={()=>setOpen(false)}><X size={20}/></button></div><p className="nav-label">CLUB RECORDS</p><nav>{NAV.map(([to,label,Icon])=><NavLink key={to} to={to} onClick={()=>setOpen(false)} className={({isActive})=>isActive?'active':''}><Icon size={18}/><span>{label}</span></NavLink>)}</nav><div className="sidebar-foot"><div className="year-chip">2026 / 2027</div><p>Leadership In Motion</p></div></aside>
   {open&&<button className="scrim" onClick={()=>setOpen(false)}/>}
   <main><header className="topbar"><button className="icon mobile" onClick={()=>setOpen(true)}><Menu/></button><div><span className="eyebrow">First Bahamas Branch</span><b>Toastmasters Club 1600</b></div><div className="top-status"><span></span>{totals.meetings} meetings indexed</div></header><div className="page-wrap"><Routes>
-    <Route path="/" element={<Navigate to="/dashboard" replace/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="/meetings" element={<Meetings/>}/><Route path="/meetings/:date" element={<MeetingDetail/>}/><Route path="/members" element={<Members/>}/><Route path="/members/:name" element={<MemberDetail/>}/><Route path="/attendance" element={<Attendance/>}/><Route path="/education" element={<Education/>}/><Route path="/motions" element={<Motions/>}/><Route path="/actions" element={<Actions/>}/><Route path="/awards" element={<Awards/>}/><Route path="/archive" element={<Archive/>}/><Route path="*" element={<Navigate to="/dashboard" replace/>}/>
+    <Route path="/" element={<Navigate to="/dashboard" replace/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="/meetings" element={<Meetings/>}/><Route path="/meetings/:date" element={<MeetingDetail/>}/><Route path="/members" element={<Members/>}/><Route path="/members/:name" element={<MemberDetail/>}/><Route path="/milestones" element={<Milestones/>}/><Route path="/attendance" element={<Attendance/>}/><Route path="/education" element={<Education/>}/><Route path="/motions" element={<Motions/>}/><Route path="/actions" element={<Actions/>}/><Route path="/awards" element={<Awards/>}/><Route path="/archive" element={<Archive/>}/><Route path="*" element={<Navigate to="/dashboard" replace/>}/>
   </Routes></div></main></div>}
 
 const PageHead=({title,sub,children}:{title:string;sub:string;children?:ReactNode})=><div className="page-head"><div><span className="eyebrow">Club 1600 Secretary</span><h1>{title}</h1><p>{sub}</p></div>{children&&<div className="head-actions">{children}</div>}</div>;
